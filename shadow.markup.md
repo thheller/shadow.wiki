@@ -32,7 +32,7 @@ h1.user--h1 {
 
 ## ClojureScript + React
 
-In ClojureScript this produces a `ReactElement`, so you should be able to use it with `React` directly or any wrapper that understands `ReactElement` (ie. `om`, `om.next`, etc.). The CSS is automatically created and injected when you use the element the first time. No more setup required.
+In ClojureScript this produces a `ReactElement`, so you should be able to use it with `React` directly or any wrapper that understands `ReactElement` (ie. `om`, `om.next`. It is basically what `om.dom` does plus CSS). The CSS is automatically created and injected when you use the element the first time. No more setup required.
 
 I haven't figured out how to do sharing yet (ie. CLJ already generated the CSS, CLJS will again). Also no idea how I would handle this for server-side JS + `ReactDOMServer`, not a goal of mine.
 
