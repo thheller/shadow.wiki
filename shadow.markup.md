@@ -1,5 +1,3 @@
-# shadow.markup
-
 Basically "CSS in CLJ(S)".
 
 See: [css-in-js](https://github.com/search?q=topic%3Acss-in-js&type=Repositories) for all sorts of JS implementations and some other thoughts on the subject. The goal is to prevent [this](http://mrmrs.io/writing/2016/03/24/scalable-css/), which is exactly how my CSS always ended up for every project over the last XX years.
