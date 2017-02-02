@@ -2,6 +2,8 @@
 
 Basically "CSS in CLJ(S)".
 
+See: [css-in-js](https://github.com/search?q=topic%3Acss-in-js&type=Repositories) for all sorts of JS implementations and some other thoughts on the subject. The goal is to prevent [this](http://mrmrs.io/writing/2016/03/24/scalable-css/), which is exactly how my CSS always ended up for every project over the last XX years.
+
 ```clojure
 (require '[shadow.markup.css :as css :refer (defstyled)])
 
@@ -28,11 +30,11 @@ h1.user--h1 {
 }
 ```
 
-## CLJS
+## ClojureScript + React
 
 In ClojureScript this produces a `ReactElement`, so you should be able to use it with `React` directly or any wrapper that understands `ReactElement` (ie. `om`, `om.next`, etc.). The CSS is automatically created and injected when you use the element the first time. No more setup required.
 
-I haven't figured out how to do sharing yet (ie. CLJ already generated the CSS, CLJS will again) so bear with me.
+I haven't figured out how to do sharing yet (ie. CLJ already generated the CSS, CLJS will again). Also no idea how I would handle this for server-side JS + `ReactDOMServer`, not a goal of mine.
 
 
 ### Internals
