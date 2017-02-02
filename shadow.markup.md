@@ -35,7 +35,7 @@ In ClojureScript this produces a `ReactElement`, so you should be able to use it
 I haven't figured out how to do sharing yet (ie. CLJ already generated the CSS, CLJS will again) so bear with me.
 
 
-## Internals
+### Internals
 
 `defstyled` is a rather simple macro, all it does is this:
 
@@ -43,7 +43,7 @@ I haven't figured out how to do sharing yet (ie. CLJ already generated the CSS, 
 
 which creates a `StyledElement` with `el-type`=`"h1"` and `el-selector`=`"user--h1"` and a `style-fn`. the `user--h1` is generated based on the `ns` you are in (defaults to `user` in case of a CLJ REPL) and the name of the `def`. The `style-fn` is given a CSS environment (explained later) and is expected to produce a normal map with certain rules. No macro is used here, it is all plain Clojure. You can use merge, call functions, etc.
 
-## CSS Maps
+#### CSS Maps
 
 The CSS map must follow some simple rules. Keys are either keywords or strings.
 
