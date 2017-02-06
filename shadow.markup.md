@@ -64,9 +64,17 @@ which creates a `StyledElement` with `el-type`=`"h1"` and `el-selector`=`"user--
 
 #### CSS Maps
 
-The CSS map must follow some simple rules. Keys are either keywords or strings.
+The CSS map must follow some simple rules. Allowed keys are:
 
-Keywords are treated as a css property and must have valid css value associated. Most of them should be strings, numbers are treated at pixels (`{:font-size 14}` => `"font-size: 14px;"`), vectors are treated as collection of values (`{:padding [0 10]}` => `"padding: 0 10px;"`).
+- Keywords: CSS properties
+- Strings: Selectors
+- other `defstyled` elements for nested selectors
+
+#### CSS properties
+
+Keywords should map to CSS values, most of them should be strings. Numbers are treated as pixels (`{:font-size 14}` => `"font-size: 14px;"`), vectors are treated as collection of values (`{:padding [0 10]}` => `"padding: 0 10px;"`).
+
+#### CSS selectors
 
 Strings are treated as nested selectors and their value must be another CSS map. They must contain an `&` to place the original selector.
 
