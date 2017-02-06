@@ -51,7 +51,7 @@ If you want plain React elements without CSS rules the `shadow.markup.react` nam
   (html/p "foo."))
 ```
 
-This is very similar to what `om.dom` and other similar libraries provide. I recommend using only `defstyled` though since this way you can give a semantic name to every piece of you HTML. (ie. `page-title` instead of generic `h1`). You can always add styles later, without styles it is just a generic `h1`.
+This is very similar to what `om.dom` and other similar libraries provide. I recommend using only `defstyled` though since this way you can give a semantic name to every piece of your HTML. (ie. `page-title` instead of generic `h1`). You can always add styles later, without styles it is just a generic `h1`.
 
 
 ### Internals
