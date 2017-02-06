@@ -116,7 +116,7 @@ Each `defstyled` is passed an `env` variable. This usually is a Clojure map whic
     :border "red"}
    :media
    {:smartphone
-    "@media (max-width: 400px)})
+    "@media (max-width: 400px)"}})
 
 (ns my.app.html
   (:require [shadow.markup.css :as css :refer (defstyled)]
