@@ -130,8 +130,7 @@ Each `defstyled` is passed an `env` variable. This usually is a Clojure map whic
    :border (str "1px solid " (-> env colors :border))
    (-> css :media :smartphone)
    {:font-size 16}})
-
-
+```
 
 ### CSS classnames
 
