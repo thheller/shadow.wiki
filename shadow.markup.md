@@ -110,7 +110,7 @@ Strings are treated as nested selectors and their value must be another CSS map.
   "&.center"
   {:text-align "center"}})
 
-(h1 {:classes ["center"]} "hello world")
+(h1 {:class "center"} "hello world")
 
 ;; => <h1 class="user--h1 center">hello world</h1>
 ```
