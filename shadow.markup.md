@@ -46,11 +46,11 @@ In ClojureScript this actually produces a `ReactElement`, so you should be able 
 You can also use these elements with the reagent and its hiccup-like syntax:
 
 ```clojure
-[:div
+[:div.boring-css
   [page-title "Hello World"]]
 ```
 
-If you want plain React elements without CSS rules the `shadow.markup.react` namespace provides functions for each React HTML element (very similar to `om.dom`).
+If you want plain React elements without CSS rules the `shadow.markup.react` namespace provides functions for each React HTML element:
 
 ```clojure
 (require '[shadow.markup.react :as html])
