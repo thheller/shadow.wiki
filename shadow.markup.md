@@ -14,11 +14,15 @@ See: [css-in-js](https://github.com/search?q=topic%3Acss-in-js&type=Repositories
  {:color "red"
   "&:hover"
   {:color "green"})
+```
 
+We now have an element named `page-title` which will be a `h1` HTML element. Using this element as a function will produce a `ReactElement` in CLJS and a string in CLJ.
+
+```clojure
 (page-title {} "hello world")
 ```
 
-In essence this produces this HTML:
+In essence this produces
 
 ```html
 <h1 class="my-demo--page-title">hello world</h1>
