@@ -37,13 +37,20 @@ h1.my-demo--page-title:hover {
 
 ## ClojureScript + React
 
-In ClojureScript this produces a `ReactElement`, so you should be able to use it with `React` directly or any wrapper that understands `ReactElement` (ie. `om`, `om.next`. It is basically what `om.dom` does plus CSS). The CSS is automatically created and injected when you use the element the first time. No more setup required.
+In ClojureScript this actually produces a `ReactElement`, so you should be able to use it with `React` directly or any wrapper that understands `ReactElement` (ie. `om`, `om.next`). The CSS is automatically created and injected when you use the element the first time. No more setup required.
 
 ```clojure
 (js/ReactDOM.render (page-title {} "Hello world") ...)
 ```
 
-If you want plain React elements without CSS rules the `shadow.markup.react` namespace provides functions for each React HTML element.
+You can also use these elements with the reagent and its hiccup-like syntax:
+
+```clojure
+[:div
+  [page-title "Hello World"]]
+```
+
+If you want plain React elements without CSS rules the `shadow.markup.react` namespace provides functions for each React HTML element (very similar to `om.dom`).
 
 ```clojure
 (require '[shadow.markup.react :as html])
