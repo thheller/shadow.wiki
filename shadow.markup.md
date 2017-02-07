@@ -9,27 +9,28 @@ See: [css-in-js](https://github.com/search?q=topic%3Acss-in-js&type=Repositories
 (ns my.demo
   (:require [shadow.markup.css :as css :refer (defstyled)]))
 
-(defstyled page-title ;; << element name
- :h1 ;; << which html tag this should use
- [env] ;; << CSS environment
- {:color "red"})
+(defstyled page-title :h1
+ [env]
+ {:color "red"
+  "&:hover"
+  {:color "green"})
 
 (page-title {} "hello world")
 ```
 
-## Clojure
-
-In Clojure this produces a string of the HTML.
+In essence this produces this HTML:
 
 ```html
 <h1 class="my-demo--page-title">hello world</h1>
 ```
 
-In addition you can call `(css/generate-css-for-elements {} [my.demo/page-title])` to produce the CSS. How you get that into your page is left to you. Example: `clojure.core/spit` the output into a file and load that via the usual methods.
-
+and this CSS:
 ```css
 h1.my-demo--page-title {
   color: red;
+}
+h1.my-demo--page-title:hover {
+  color: green;
 }
 ```
 
@@ -52,6 +53,28 @@ If you want plain React elements without CSS rules the `shadow.markup.react` nam
 ```
 
 This is very similar to what `om.dom` and other similar libraries provide. I recommend using only `defstyled` though since this way you can give a semantic name to every piece of your HTML. (ie. `page-title` instead of generic `h1`). You can always add styles later, without styles it is just a generic `h1`.
+
+
+## Clojure
+
+In Clojure the elements just produce strings of HTML.
+
+CSS generation on the server is currently a manual process, as you need to tell the generator which styles you want. You can call `(css/generate-css-for-elements css-env [my.demo/page-title])` to produce the CSS for just this element.
+
+There is a helper to allow quick collection of all elements defined in a namespace:
+```clojure
+;; run this in a REPL or a script.
+(require '[shadow.markup.css :as css])
+(require 'my.demo)
+
+(def css-env {}) ;; see below
+
+(->> '[my.demo]
+     (css/find-elements)
+     (css/generate-css-for-elements css-env))
+```
+
+This only produces a string, how you get that into your page is left for you do decide. You can write it into a file and load that, or inline the result into your generated HTML. Once I have settled on a final API this will probably be easier to automate.
 
 #### CSS Maps
 
