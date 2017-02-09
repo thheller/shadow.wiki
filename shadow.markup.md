@@ -2,7 +2,7 @@
 
 Combining your CSS with your HTML elements, using the power of CLJ(S) to produce clean and well organized CSS. Putting an end to [this](http://mrmrs.io/writing/2016/03/24/scalable-css/). No inline styles, just CSS (and all of it).
 
-See: [css-in-js](https://github.com/search?q=topic%3Acss-in-js&type=Repositories) for all sorts of JS implementations and some other thoughts on the subject.
+See: [css-in-js](https://github.com/search?q=topic%3Acss-in-js&type=Repositories) for all sorts of JS implementations and some other thoughts on the subject. This [video](https://www.youtube.com/watch?v=k3OF4A30jSQ) provide an excellent summary of "why". Their solution differs in what shadow.markup does, but the "why" is the same.
 
 ## Example
 ```clojure
