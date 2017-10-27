@@ -13,7 +13,7 @@ See: [css-in-js](https://github.com/search?q=topic%3Acss-in-js&type=Repositories
  [env]
  {:color "red"
   "&:hover"
-  {:color "green"})
+  {:color "green"}})
 ```
 
 We now have an element named `page-title` which will be a `h1` HTML element. Using this element as a function will produce a `ReactElement` in CLJS and a string in CLJ.
